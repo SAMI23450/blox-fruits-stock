@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/**/*.js", "use": "@vercel/node" },
+    { "src": "public/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/stock", "dest": "/api/stock.js" },
+    { "src": "/api/stock/normal", "dest": "/api/stock.js" },
+    { "src": "/api/stock/mirage", "dest": "/api/stock.js" },
+    { "src": "/api/history", "dest": "/api/history.js" },
+    { "src": "/api/health", "dest": "/api/health.js" },
+    { "src": "/(.*)", "dest": "/public/$1" }
+  ]
+}

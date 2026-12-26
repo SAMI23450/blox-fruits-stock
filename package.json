@@ -1,0 +1,15 @@
+{
+  "name": "blox-fruits-stock-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted Blox Fruits stock tracker with live Normal/Mirage stock, Beli prices, countdown timers, and a bot-friendly JSON API.",
+  "license": "GPL-3.0-or-later",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

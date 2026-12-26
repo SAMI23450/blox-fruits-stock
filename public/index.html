@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blox Fruits Stock</title>
+  <meta name="description" content="Blox Fruits Normal and Mirage stock with reset timers and a JSON API." />
+  <meta name="theme-color" content="#ff8a1f" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css?v=2" />
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="head">
+      <div>
+        <h1 data-i18n="title">Blox Fruits Stock</h1>
+        <p class="sub" data-i18n="subtitle">Normal dealer: 4h · Mirage dealer: 2h · UTC</p>
+      </div>
+      <label class="lang">
+        <span class="lang-label" data-i18n="lang">Language</span>
+        <select id="lang-select"></select>
+      </label>
+    </header>
+
+    <div class="status">
+      <span class="dot" id="status-dot"></span>
+      <span id="status-text">Loading stock…</span>
+      <span class="muted" id="updated"></span>
+    </div>
+
+    <main>
+      <h2 id="stock" data-i18n="stock">Stock</h2>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-head">
+            <h3 data-i18n="normal">Blox Fruit Dealer (Normal)</h3>
+            <div class="reset">
+              <span data-i18n="nextReset">Next reset</span>:
+              <strong id="normal-timer">--:--:--</strong>
+              <span class="muted" id="normal-utc"></span>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="fruit">Fruit</th>
+                <th data-i18n="rarity">Rarity</th>
+                <th class="right" data-i18n="price">Price</th>
+              </tr>
+            </thead>
+            <tbody id="normal-fruits"></tbody>
+          </table>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3 data-i18n="mirage">Advanced Fruit Dealer (Mirage)</h3>
+            <div class="reset">
+              <span data-i18n="nextReset">Next reset</span>:
+              <strong id="mirage-timer">--:--:--</strong>
+              <span class="muted" id="mirage-utc"></span>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="fruit">Fruit</th>
+                <th data-i18n="rarity">Rarity</th>
+                <th class="right" data-i18n="price">Price</th>
+              </tr>
+            </thead>
+            <tbody id="mirage-fruits"></tbody>
+          </table>
+        </article>
+      </div>
+
+      <h2 id="api" data-i18n="api">API</h2>
+
+      <div class="card">
+        <p><span data-i18n="apiDesc">This address returns the stock as JSON:</span> <code id="api-url">/api/stock</code></p>
+        <div class="row">
+          <button type="button" id="get-api" class="btn" data-i18n="getApi">GET API</button>
+        </div>
+        <pre id="api-output" class="out"></pre>
+      </div>
+
+      <h2 id="code" data-i18n="codeTitle">Code examples</h2>
+
+      <div class="card">
+        <p class="muted" data-i18n="codeHint">Pick a language. Each snippet prints the stock with emojis.</p>
+        <div class="snippet-btns" id="snippet-btns"></div>
+        <pre id="code-output" class="out"></pre>
+      </div>
+
+      <h2 id="history" data-i18n="histTitle">Stock History</h2>
+
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="time">Time</th>
+              <th data-i18n="thNormal">Normal</th>
+              <th data-i18n="thMirage">Mirage</th>
+            </tr>
+          </thead>
+          <tbody id="history-list"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="foot" data-i18n="footer">FruitStock · Self-hosted · Not affiliated with Roblox or Blox Fruits</footer>
+
+  </div>
+  <script src="/i18n.js?v=2"></script>
+  <script src="/snippets.js?v=3"></script>
+  <script src="/app.js?v=2"></script>
+</body>
+</html>

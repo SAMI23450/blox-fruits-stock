@@ -1,0 +1,17 @@
+services:
+  fruitstock:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - POLL_INTERVAL_MS=90000
+      # - DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...
+      # - GOOD_FRUITS=kitsune,dragon,dough,yeti,control
+      # - STOCK_API_URL=https://bloxfruit.io/blox-fruits-stock-today/
+    volumes:
+      - fruitstock-data:/data
+    restart: unless-stopped
+
+volumes:
+  fruitstock-data:
